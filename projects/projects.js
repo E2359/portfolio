@@ -64,7 +64,7 @@ function renderPieChart(matchingProjects) {
 function updateView() {
   // Shared pipeline: both search and year filters apply, regardless of input order.
   const matchingProjects = projects.filter(project =>
-    Object.values(project).join('\n').toLowerCase().includes(query),
+    [project.title, project.description, project.year, project.tools].join('\n').toLowerCase().includes(query),
   );
   const visibleProjects = matchingProjects.filter(project =>
     selectedYear === null || String(project.year) === selectedYear,

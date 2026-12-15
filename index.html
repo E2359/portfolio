@@ -1,52 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ye Teng's personal site and data science portfolio.">
-  <title>Ye Teng: Personal site and portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ye Teng studies data science and mathematics at UC San Diego. Explore model evaluation, product analytics and interactive maps.">
+  <title>Ye Teng · Data science</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="global.js"></script>
   <script type="module" src="index.js"></script>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Data science · UC San Diego</p>
-    <h1>Hi, I'm Ye Teng.</h1>
-    <p class="intro">
-      I'm a Data Science student at UC San Diego minoring in Mathematics. I'm
-      especially interested in machine learning and data analytics, and I enjoy
-      exploring how technology can help solve real-world problems. When I'm not
-      studying, you can usually find me playing tennis, PUBG, or League of Legends,
-      or taking photos of beautiful scenery. The photo below is one I took during
-      a trip to Lake Tahoe.
-    </p>
+  <main class="landing">
+    <header class="intro-grid">
+      <div>
+        <p class="eyebrow">Data science &nbsp; / &nbsp; UC San Diego</p>
+        <h1>Ye Teng<span>.</span></h1>
+        <p class="intro">I’m a data science student with a minor in mathematics. I use Python to find what an average hides, from the recipes a model struggles with to the students a prediction misses.</p>
+        <p class="actions">
+          <a class="primary" href="resume/">View résumé <span aria-hidden="true">↗</span></a>
+          <a href="contact/">Get in touch</a>
+        </p>
+      </div>
+      <figure class="landscape">
+        <img src="images/lake-tahoe.jpg" width="640" height="430"
+             alt="Sunlight on the clear water and granite shoreline of Lake Tahoe">
+        <figcaption>Lake Tahoe, CA &nbsp; / &nbsp; Photo by Ye Teng</figcaption>
+      </figure>
+    </header>
 
-    <figure class="photo-frame">
-      <img
-        class="profile-image"
-        src="images/lake-tahoe.jpg"
-        alt="Sunlight sparkling on clear water around a granite boulder and driftwood at Lake Tahoe"
-      >
-      <figcaption>Lake Tahoe, California</figcaption>
-    </figure>
-
-    <section class="portfolio-section" aria-labelledby="latest-projects-title">
-      <p class="eyebrow">Selected work</p>
-      <h2 id="latest-projects-title">Latest projects</h2>
+    <section aria-labelledby="featured">
+      <div class="section-header">
+        <h2 id="featured">Selected work</h2>
+        <a href="projects/">All projects <span aria-hidden="true">→</span></a>
+      </div>
       <div class="projects latest-projects" aria-live="polite">
         <p class="loading-message">Loading projects…</p>
       </div>
-      <p class="section-link"><a href="projects/">View all projects</a></p>
+      <noscript>
+        <a href="https://e2359.github.io/Recipe-Health-Analysis/">Recipe report</a> ·
+        <a href="https://e2359.github.io/roomscout-ucsd/">RoomScout</a> ·
+        <a href="https://github.com/E2359/Student-Performance-Analysis">Student performance</a>
+      </noscript>
     </section>
 
-    <section class="portfolio-section" aria-labelledby="github-stats-title">
-      <p class="eyebrow">Live from the GitHub API</p>
-      <h2 id="github-stats-title">GitHub profile</h2>
-      <div id="profile-stats" aria-live="polite">
-        <p class="loading-message">Loading GitHub statistics…</p>
+    <section class="about" aria-labelledby="about-me">
+      <h2 id="about-me">Beyond the projects</h2>
+      <div>
+        <p>During two data analyst internships, I used Python and Excel to analyze sales and inventory. I also compared shift schedules with employee availability to find gaps in coverage.</p>
+        <p>Outside of class, I play tennis and photograph places I visit.</p>
+        <p class="actions"><a href="https://www.linkedin.com/in/ye-teng-02b122378">LinkedIn ↗</a> <a href="https://github.com/E2359">GitHub ↗</a></p>
       </div>
     </section>
+    <details class="stats">
+      <summary>GitHub activity and code</summary>
+      <p><a href="meta/">Explore this site's commit history</a></p>
+      <div id="profile-stats" aria-live="polite"><p>Loading GitHub statistics…</p></div>
+    </details>
   </main>
 </body>
 </html>

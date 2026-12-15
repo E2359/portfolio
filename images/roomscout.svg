@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="260" viewBox="0 0 460 260" fill="#68aaa1" font-family="Arial, Helvetica, sans-serif">
+  <rect width="460" height="260" fill="#083f42"/>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#ffffff" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="260" fill="url(#grid)"/>
+  <g transform="rotate(-14 230 130)" fill="none" stroke="#78b6ae" stroke-width="2">
+    <path d="M-30 30H480M132-60V330M-20 133H490M301-50V300M490 251H-20"/>
+    <g fill="#225e5b">
+      <path d="M-4 62H77V80H24V120H-4ZM87 61H114V120H87ZM155 55H274V82H155ZM155 95H207V114H155ZM336 48H432V116H397V73H336Z"/>
+      <path d="M-40 158H62V241H34V184H-40ZM167 150H228V182H190V218H167ZM221 198H283V236H221ZM331 194H422V229H331ZM395 148H490V170H395Z"/>
+      <path d="M0-35H95V10H0ZM158-40H269V8H158ZM320-18H423V8H320ZM187 268H273V316H187Z"/>
+    </g>
+    <path d="M93 188V133H301V91H347" stroke="#f7e689" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="93" cy="188" r="11" fill="#f7e689" stroke="#093e42" stroke-width="4"/>
+    <g transform="translate(347 91) rotate(14)" stroke="none">
+      <path d="M0 0C-6-9-22-23-22-38a22 22 0 1 1 44 0C22-23 6-9 0 0" fill="#fff"/>
+      <circle cy="-38" r="9" fill="#0c5652"/>
+    </g>
+  </g>
+  <text x="30" y="42" font-size="18" font-weight="bold" letter-spacing="2" fill="#fff">UC SAN DIEGO</text>
+</svg>

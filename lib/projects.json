@@ -1,81 +1,83 @@
 [
   {
-    "title": "Bike Watching: Boston Bluebikes",
-    "year": 2026,
-    "image": "images/project-placeholder.svg",
-    "description": "An interactive Mapbox and D3 map of Boston and Cambridge bike lanes, Bluebikes stations, and ride volume by time of day.",
-    "url": "bikewatching/"
-  },
-  {
-    "title": "Sports Supplement Popularity Analysis",
-    "year": 2026,
-    "image": "images/project-placeholder.svg",
-    "description": "Analyzed Amazon sports nutrition data and built a linear regression model that explained 52.8% of the variation in review-based popularity."
-  },
-  {
-    "title": "Recipe Nutrition Analysis",
+    "title": "Predicting recipe protein",
+    "featured": true,
     "year": 2025,
-    "image": "images/project-placeholder.svg",
-    "description": "Studied 83,782 recipes and 731,927 interactions, then improved protein prediction from an R\u00b2 of 0.50 to 0.77 with a tuned random forest."
+    "tools": "Python · scikit-learn",
+    "image": "images/protein.svg",
+    "alt": "Protein prediction RMSE fell from 31.79 for linear regression to 21.32 for a random forest.",
+    "description": "A tuned random forest with additional features cut RMSE by 33%. Splitting recipes by calories revealed where the model still struggled.",
+    "url": "https://e2359.github.io/Recipe-Health-Analysis/",
+    "links": {
+      "Read report": "https://e2359.github.io/Recipe-Health-Analysis/",
+      "Repository": "https://github.com/E2359/Recipe-Health-Analysis"
+    }
   },
   {
-    "title": "Responsive Portfolio Styling",
+    "title": "RoomScout for UCSD",
+    "featured": true,
     "year": 2026,
-    "image": "images/project-placeholder.svg",
-    "description": "A CSS practice project exploring flexible navigation, responsive grids, subgrid alignment, and accessible interaction states."
+    "tools": "JavaScript · HTML · CSS",
+    "image": "images/roomscout.svg",
+    "alt": "Schematic path between two classroom buildings.",
+    "description": "Find a lecture, check the gap before your next class and export a calendar. This prototype covers 41 data science listings from fall 2026.",
+    "url": "https://e2359.github.io/roomscout-ucsd/",
+    "links": {
+      "Try the app": "https://e2359.github.io/roomscout-ucsd/",
+      "Source": "https://github.com/E2359/roomscout-ucsd"
+    }
   },
   {
-    "title": "Exploratory Data Visualization",
+    "title": "When accuracy misleads",
+    "featured": true,
     "year": 2026,
-    "image": "images/project-placeholder.svg",
-    "description": "A future exploration of visual encodings that make patterns, distributions, and unusual observations easier to understand."
+    "tools": "Python · pandas",
+    "image": "images/students.svg",
+    "alt": "Of 130 students in the test set, 115 passed and 15 failed.",
+    "description": "Predicting a pass for everyone gave 88.5% accuracy and missed all 15 students who failed. The study also compares five models for final grades.",
+    "url": "https://github.com/E2359/Student-Performance-Analysis",
+    "links": {
+      "See findings": "https://github.com/E2359/Student-Performance-Analysis",
+      "Notebook": "https://github.com/E2359/Student-Performance-Analysis/blob/main/student_performance.ipynb"
+    }
   },
   {
-    "title": "Categorical Data with D3",
-    "year": 2025,
-    "image": "images/project-placeholder.svg",
-    "description": "A planned interactive chart comparing categories with clear scales, labels, tooltips, and intentional color choices."
+    "title": "Price and review counts",
+    "year": 2026,
+    "tools": "pandas · NumPy",
+    "image": "images/supplements.svg",
+    "alt": "Median reviews across five whey protein price groups fell from 1,373 to 89.",
+    "description": "Across 821 products, price per serving barely correlated with log review counts. Our team project looks at how the pattern changes within whey protein.",
+    "url": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis",
+    "links": {
+      "See findings": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis",
+      "Notebook": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis/blob/main/DATA%20ANALYSIS%20PROJECT.ipynb"
+    }
   },
   {
-    "title": "Quantitative Data with D3",
-    "year": 2025,
-    "image": "images/project-placeholder.svg",
-    "description": "A future visualization for exploring relationships between quantitative variables through marks, axes, and interaction."
+    "title": "Reproducible event data",
+    "year": 2026,
+    "tools": "DVC · uv · Marimo",
+    "image": "images/events.svg",
+    "alt": "A three-stage pipeline cleans events, extracts dates and adds features.",
+    "description": "Rebuild a dataset from raw event logs in three tracked steps, then explore event durations in a reactive Python notebook.",
+    "url": "https://github.com/E2359/dsc190-assignment-07-reproducibility",
+    "links": {
+      "Run the pipeline": "https://github.com/E2359/dsc190-assignment-07-reproducibility",
+      "DVC stages": "https://github.com/E2359/dsc190-assignment-07-reproducibility/blob/main/dvc.yaml"
+    }
   },
   {
-    "title": "Geospatial Mapping",
-    "year": 2024,
-    "image": "images/project-placeholder.svg",
-    "description": "A practice concept for presenting location-based data on an interactive map while preserving geographic context."
-  },
-  {
-    "title": "Interactive Analytics Dashboard",
-    "year": 2025,
-    "image": "images/project-placeholder.svg",
-    "description": "A planned dashboard that combines filters, summary metrics, and coordinated charts for open-ended data exploration."
-  },
-  {
-    "title": "A/B Testing Analysis",
-    "year": 2024,
-    "image": "images/project-placeholder.svg",
-    "description": "A future statistical analysis comparing two user experiences and communicating effect size alongside uncertainty."
-  },
-  {
-    "title": "Time Series Forecasting",
-    "year": 2023,
-    "image": "images/project-placeholder.svg",
-    "description": "A practice project for identifying trends and seasonality before evaluating predictions on unseen observations."
-  },
-  {
-    "title": "Recommendation Systems",
-    "year": 2024,
-    "image": "images/project-placeholder.svg",
-    "description": "A future comparison of popularity, content-based, and collaborative approaches to producing useful recommendations."
-  },
-  {
-    "title": "Text Sentiment Analysis",
-    "year": 2023,
-    "image": "images/project-placeholder.svg",
-    "description": "A planned natural-language project that transforms text into features and evaluates sentiment predictions responsibly."
+    "title": "Dates in plain English",
+    "year": 2026,
+    "tools": "Python · pytest",
+    "image": "images/date.svg",
+    "alt": "With November 5, 2025 as the reference date, next Wednesday resolves to November 12.",
+    "description": "A date parser for phrases like “next Wednesday.” A fixed reference date makes tricky cases repeatable, even when today is Wednesday.",
+    "url": "https://github.com/E2359/nldate",
+    "links": {
+      "Source": "https://github.com/E2359/nldate",
+      "Test cases": "https://github.com/E2359/nldate/blob/main/tests/test_parser.py"
+    }
   }
 ]

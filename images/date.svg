@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="260" viewBox="0 0 460 260" fill="#1c4d30" font-family="Arial, Helvetica, sans-serif">
+  <rect width="460" height="260" fill="#e2f2df"/>
+  <text x="30" y="42" font-size="16" font-weight="bold" letter-spacing="2">NOVEMBER 2025</text>
+  <text x="30" y="101" font-family="Georgia,serif" font-size="43" font-style="italic">“next Wednesday”</text>
+  <path d="M33 132H427" stroke="#7db28a" stroke-width="2" stroke-dasharray="5 5"/>
+  <g font-size="21" text-anchor="middle">
+    <text x="103" y="172">Today</text><text x="348" y="172">Parsed date</text>
+  </g>
+  <g font-size="32" font-weight="bold" text-anchor="middle">
+    <text x="103" y="215">Nov 5</text><text x="348" y="215">Nov 12</text>
+  </g>
+  <path d="M182 192H268L254 178M268 192L254 206" stroke="#388458" stroke-width="4" fill="none"/>
+</svg>

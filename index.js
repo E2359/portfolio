@@ -5,11 +5,11 @@ const profileStats = document.querySelector('#profile-stats');
 
 try {
   const projects = await fetchJSON('./lib/projects.json');
-  renderProjects(projects.slice(0, 3), projectsContainer, 'h3');
+  renderProjects(projects.filter(project => project.featured), projectsContainer, 'h3');
 } catch (error) {
-  console.error('Unable to load latest projects:', error);
+  console.error('Unable to load featured projects:', error);
   projectsContainer.innerHTML =
-    '<p class="error-message">Latest projects could not be loaded right now.</p>';
+    '<p class="error-message">Featured projects could not be loaded right now.</p>';
 }
 
 try {

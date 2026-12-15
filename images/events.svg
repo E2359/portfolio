@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="260" viewBox="0 0 460 260" fill="#e4efff" font-family="Arial, Helvetica, sans-serif">
+  <rect width="460" height="260" fill="#1d2e59"/>
+  <text x="30" y="42" font-size="16" font-weight="bold" letter-spacing="2">EVENT LOG  /  DVC</text>
+  <path d="M92 131H365" stroke="#a2baff" stroke-width="3"/>
+  <path d="M151 123l9 8-9 8m138-16 9 8-9 8" stroke="#a2baff" stroke-width="3" fill="none"/>
+  <g fill="#304a84" stroke="#809fe7" stroke-width="2">
+    <rect x="32" y="85" width="94" height="94" rx="14"/>
+    <rect x="183" y="85" width="94" height="94" rx="14"/>
+    <rect x="334" y="85" width="94" height="94" rx="14"/>
+  </g>
+  <g fill="none" stroke="#f8df86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 114H98L84 133V149L74 154V133ZM210 115H250V152H210ZM210 127H250M220 110V119M240 110V119M362 152V135M381 152V112M400 152V124"/>
+  </g>
+  <g text-anchor="middle" font-size="19"><text x="79" y="216">Clean</text><text x="230" y="216">Date</text><text x="381" y="216">Features</text></g>
+</svg>

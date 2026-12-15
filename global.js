@@ -1,11 +1,5 @@
-console.log('IT’S ALIVE!');
-
-function $$(selector, context = document) {
-  return Array.from(context.querySelectorAll(selector));
-}
-
-const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-const BASE_PATH = isLocal ? '/' : '/portfolio/';
+// Resolve paths from this module so the same build works at / and /portfolio/.
+const root = new URL('./', import.meta.url);
 
 export async function fetchJSON(url) {
   try {
@@ -22,47 +16,48 @@ export async function fetchJSON(url) {
   }
 }
 
-function escapeHTML(value = '') {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
+function projectLink(href, label) {
+  const link = document.createElement('a');
+  const url = new URL(href, root);
+  if (url.protocol !== 'https:' && url.origin !== location.origin) {
+    throw new Error('Invalid project URL');
+  }
+  link.href = url.href;
+  link.textContent = label;
+  return link;
 }
 
-function resolveProjectImage(image = '') {
-  if (/^(?:https?:|data:|\/)/.test(image)) {
-    return image;
+export function renderProjects(projects, container, headingLevel = 'h2') {
+  const cards = document.createDocumentFragment();
+
+  for (const project of projects) {
+    const card = document.createElement('article');
+    const image = document.createElement('img');
+    image.src = new URL(project.image, root);
+    image.alt = project.alt;
+    image.width = 460;
+    image.height = 260;
+
+    const meta = document.createElement('p');
+    meta.className = 'project-year';
+    meta.textContent = [project.year, project.tools].join('  /  ');
+    const heading = document.createElement(headingLevel === 'h3' ? 'h3' : 'h2');
+    heading.append(projectLink(project.url, project.title));
+    const summary = document.createElement('p');
+    summary.textContent = project.description;
+
+    const links = document.createElement('div');
+    links.className = 'project-links';
+    for (const [label, href] of Object.entries(project.links)) {
+      const link = projectLink(href, label);
+      link.setAttribute('aria-label', label + ' · ' + project.title);
+      links.append(link);
+    }
+
+    card.append(image, meta, heading, summary, links);
+    cards.append(card);
   }
-
-  return `${BASE_PATH}${image}`;
-}
-
-export function renderProjects(projects, containerElement, headingLevel = 'h2') {
-  if (!containerElement) {
-    console.warn('Project container was not found.');
-    return;
-  }
-
-  const safeHeadingLevel = /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2';
-  containerElement.replaceChildren();
-
-  for (const project of projects ?? []) {
-    const article = document.createElement('article');
-    const title = escapeHTML(project.title || 'Untitled project');
-    const description = escapeHTML(project.description || 'Description coming soon.');
-    const year = escapeHTML(project.year || 'In progress');
-    const image = escapeHTML(resolveProjectImage(project.image));
-
-    article.innerHTML = `
-      <${safeHeadingLevel}>${project.url ? `<a href="${escapeHTML(project.url.startsWith('/') ? project.url : BASE_PATH + project.url)}">${title}</a>` : title}</${safeHeadingLevel}>
-      <img src="${image}" alt="Abstract chart thumbnail for ${title}">
-      <p class="project-year">${year}</p>
-      <p>${description}</p>
-    `;
-    containerElement.append(article);
-  }
+  container.replaceChildren(cards);
 }
 
 export async function fetchGithubData(username) {
@@ -72,10 +67,10 @@ export async function fetchGithubData(username) {
 const pages = [
   { url: '', title: 'Home' },
   { url: 'projects/', title: 'Projects' },
-  { url: 'meta/', title: 'Code analysis' },
+  { url: 'meta/', title: 'Code history' },
   { url: 'contact/', title: 'Contact' },
-  { url: 'resume/', title: 'Resume' },
-  { url: 'https://github.com/E2359', title: 'GitHub' },
+  { url: 'resume/', title: 'Résumé' },
+  { url: 'https://github.com/E2359', title: 'GitHub ↗' },
 ];
 
 const nav = document.createElement('nav');
@@ -83,10 +78,10 @@ nav.setAttribute('aria-label', 'Main navigation');
 document.body.prepend(nav);
 
 for (const page of pages) {
-  const url = page.url.startsWith('http') ? page.url : BASE_PATH + page.url;
+  const url = new URL(page.url, root);
   const link = document.createElement('a');
 
-  link.href = url;
+  link.href = url.href;
   link.textContent = page.title;
 
   const isCurrent =
@@ -104,14 +99,11 @@ for (const page of pages) {
   nav.append(link);
 }
 
-const prefersDark = matchMedia('(prefers-color-scheme: dark)');
-
-document.body.insertAdjacentHTML(
-  'afterbegin',
+nav.insertAdjacentHTML(
+  'beforeend',
   `<label class="color-scheme">
-    Theme:
     <select aria-label="Choose color theme">
-      <option value="light dark">Automatic (${prefersDark.matches ? 'Dark' : 'Light'})</option>
+      <option value="light dark">System</option>
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>
@@ -136,11 +128,6 @@ themeSelect.addEventListener('input', (event) => {
   localStorage.setItem('colorScheme', colorScheme);
 });
 
-prefersDark.addEventListener('change', (event) => {
-  const automaticOption = themeSelect.options[0];
-  automaticOption.textContent = `Automatic (${event.matches ? 'Dark' : 'Light'})`;
-});
-
 const contactForm = document.querySelector('form[action^="mailto:"]');
 
 contactForm?.addEventListener('submit', (event) => {
@@ -153,7 +140,3 @@ contactForm?.addEventListener('submit', (event) => {
 
   location.href = `${contactForm.action}?${query}`;
 });
-
-// Keep the helper exercised and available while learning DOM selection.
-const navLinks = $$('nav a');
-console.log(`Navigation initialized with ${navLinks.length} links.`);
