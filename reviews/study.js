@@ -1,5 +1,6 @@
 import { fetchJSON } from '../global.js';
 import { categories, summarize } from './model.js';
+import { linkFor, readFilters } from './links.js';
 
 const byId = id => document.getElementById(id);
 const picker = byId('category');
@@ -117,7 +118,7 @@ function explorer(rows) {
     const value = document.createElement('span');
     value.className = 'value';
     button.append(label, track, value);
-    button.onclick = () => { picker.value = name; render(); };
+    button.onclick = () => { picker.value = name; update(); };
     byId('comparisons').append(button);
     return { button, bar, value };
   });
@@ -144,8 +145,18 @@ function explorer(rows) {
     byId('axis').textContent = log.checked ? 'Reviews · log scale' : 'Reviews · linear scale';
     chart(selected);
   }
-  picker.value = 'Whey Protein';
-  for (const control of [picker, group, log]) control.onchange = render;
+  function update() {
+    render();
+    const url = linkFor(location.href, {
+      category: picker.value, grouped: group.checked, log: log.checked,
+    });
+    history.replaceState(history.state, '', url);
+  }
+  const filters = readFilters(location.search, names);
+  picker.value = filters.category;
+  group.checked = filters.grouped;
+  log.checked = filters.log;
+  for (const control of [picker, group, log]) control.onchange = update;
   byId('explorer').hidden = false;
   render();
   new ResizeObserver(() => chart(selected)).observe(plot);

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="314" viewBox="0 0 400 314" role="img" aria-labelledby="title desc">
+  <title id="title">Whey protein · price per serving and reviews</title>
+  <desc id="desc">Each dot is one of 92 listings. Price per serving ranges from 0.47 to 4.2. The vertical axis shows review counts on a log scale. The line fits log(1 + reviews) against price. Pearson r = −0.393.</desc>
+  <defs>
+    <linearGradient id="sky" x2="100%" y2="100%">
+      <stop stop-color="#1b2d50"/><stop offset="1" stop-color="#111b36"/>
+    </linearGradient>
+    <style>
+      .grid path { stroke: #849ac3; stroke-opacity: .24 }
+      @media (prefers-reduced-motion: no-preference) {
+        .fit path { stroke-dasharray: 320 320; animation: draw 1.15s ease-out both }
+        @keyframes draw { from { stroke-dashoffset: 320 } to { stroke-dashoffset: 0 } }
+      }
+    </style>
+  </defs>
+  <rect x=".5" y=".5" width="399" height="313" rx="20" fill="url(#sky)" stroke="#354d73"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#fff8ec">
+    <text x="21" y="42" font-size="29" font-weight="bold">Whey protein<tspan dx="13" font-size="19" font-weight="normal" fill="#c6d5ef">n = 92</tspan></text>
+    <circle cx="365" cy="33" r="17" fill="#7df2db" fill-opacity=".14"/>
+    <path d="M359 39l12-12m-11 0h11v11" fill="none" stroke="#7df2db" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="21" y="77" fill="#e0e9fb">Reviews (log scale)</text>
+    <path d="M238 70h23" stroke="#baffef" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="378" y="78" text-anchor="end" font-size="23" font-weight="bold" fill="#7df2db">r = −0.393</text>
+    <g class="grid" text-anchor="middle" fill="#c6d5ef">
+      <path d="M58 235.01h314"/><text x="46" y="235.01" dy="6" text-anchor="end">1</text>
+      <path d="M58 207.99h314"/><text x="46" y="207.99" dy="6" text-anchor="end">10</text>
+      <path d="M58 172.84h314"/><text x="46" y="172.84" dy="6" text-anchor="end">100</text>
+      <path d="M58 136.49h314"/><text x="46" y="136.49" dy="6" text-anchor="end">1k</text>
+      <path d="M58 100.00h314"/><text x="46" y="100.00" dy="6" text-anchor="end">10k</text>
+      <path d="M58.00 100v146"/><text x="58.00" y="269">0</text>
+      <path d="M136.50 100v146"/><text x="136.50" y="269">2</text>
+      <path d="M215.00 100v146"/><text x="215.00" y="269">4</text>
+      <path d="M293.50 100v146"/><text x="293.50" y="269">6</text>
+      <path d="M372.00 100v146"/><text x="372.00" y="269">8</text>
+    </g>
+    <path d="M58 100v146h314" stroke="#8fa5ce" fill="none"/>
+    <text x="215" y="297" text-anchor="middle" fill="#e0e9fb">Price per serving</text>
+  </g>
+  <g fill="#7df2db" fill-opacity="0.72">
+    <circle cx="76.45" cy="119.12" r="3.6"/>
+    <circle cx="79.59" cy="126.47" r="3.6"/>
+    <circle cx="80.37" cy="159.26" r="3.6"/>
+    <circle cx="80.77" cy="166.16" r="3.6"/>
+    <circle cx="81.94" cy="119.12" r="3.6"/>
+    <circle cx="82.73" cy="113.81" r="3.6"/>
+    <circle cx="83.12" cy="166.16" r="3.6"/>
+    <circle cx="83.51" cy="126.47" r="3.6"/>
+    <circle cx="83.91" cy="182.48" r="3.6"/>
+    <circle cx="84.30" cy="197.00" r="3.6"/>
+    <circle cx="85.47" cy="131.46" r="3.6"/>
+    <circle cx="85.87" cy="126.19" r="3.6"/>
+    <circle cx="86.65" cy="165.75" r="3.6"/>
+    <circle cx="86.65" cy="119.12" r="3.6"/>
+    <circle cx="87.05" cy="126.47" r="3.6"/>
+    <circle cx="87.44" cy="164.59" r="3.6"/>
+    <circle cx="88.22" cy="207.99" r="3.6"/>
+    <circle cx="88.62" cy="194.98" r="3.6"/>
+    <circle cx="89.40" cy="113.81" r="3.6"/>
+    <circle cx="90.97" cy="151.67" r="3.6"/>
+    <circle cx="91.36" cy="152.78" r="3.6"/>
+    <circle cx="92.15" cy="131.46" r="3.6"/>
+    <circle cx="92.15" cy="137.58" r="3.6"/>
+    <circle cx="92.93" cy="179.59" r="3.6"/>
+    <circle cx="93.33" cy="165.06" r="3.6"/>
+    <circle cx="93.33" cy="179.59" r="3.6"/>
+    <circle cx="94.50" cy="114.84" r="3.6"/>
+    <circle cx="94.89" cy="114.84" r="3.6"/>
+    <circle cx="95.29" cy="151.67" r="3.6"/>
+    <circle cx="97.25" cy="126.19" r="3.6"/>
+    <circle cx="98.03" cy="114.84" r="3.6"/>
+    <circle cx="98.43" cy="170.38" r="3.6"/>
+    <circle cx="98.82" cy="130.66" r="3.6"/>
+    <circle cx="99.61" cy="114.84" r="3.6"/>
+    <circle cx="99.61" cy="114.84" r="3.6"/>
+    <circle cx="100.39" cy="113.81" r="3.6"/>
+    <circle cx="100.78" cy="147.62" r="3.6"/>
+    <circle cx="101.57" cy="183.99" r="3.6"/>
+    <circle cx="101.57" cy="152.78" r="3.6"/>
+    <circle cx="101.96" cy="170.38" r="3.6"/>
+    <circle cx="102.75" cy="163.42" r="3.6"/>
+    <circle cx="103.53" cy="131.46" r="3.6"/>
+    <circle cx="104.31" cy="114.84" r="3.6"/>
+    <circle cx="104.71" cy="130.05" r="3.6"/>
+    <circle cx="105.10" cy="173.16" r="3.6"/>
+    <circle cx="105.88" cy="183.99" r="3.6"/>
+    <circle cx="107.06" cy="130.66" r="3.6"/>
+    <circle cx="107.06" cy="130.66" r="3.6"/>
+    <circle cx="107.06" cy="183.99" r="3.6"/>
+    <circle cx="109.03" cy="157.61" r="3.6"/>
+    <circle cx="110.20" cy="191.57" r="3.6"/>
+    <circle cx="111.38" cy="147.62" r="3.6"/>
+    <circle cx="112.95" cy="130.66" r="3.6"/>
+    <circle cx="123.55" cy="158.35" r="3.6"/>
+    <circle cx="125.12" cy="156.68" r="3.6"/>
+    <circle cx="127.08" cy="204.17" r="3.6"/>
+    <circle cx="127.47" cy="152.92" r="3.6"/>
+    <circle cx="129.04" cy="161.09" r="3.6"/>
+    <circle cx="130.22" cy="156.68" r="3.6"/>
+    <circle cx="132.57" cy="152.92" r="3.6"/>
+    <circle cx="132.97" cy="170.65" r="3.6"/>
+    <circle cx="134.93" cy="167.67" r="3.6"/>
+    <circle cx="140.03" cy="173.48" r="3.6"/>
+    <circle cx="144.74" cy="173.48" r="3.6"/>
+    <circle cx="145.92" cy="151.15" r="3.6"/>
+    <circle cx="146.31" cy="184.31" r="3.6"/>
+    <circle cx="146.31" cy="192.09" r="3.6"/>
+    <circle cx="147.10" cy="149.23" r="3.6"/>
+    <circle cx="147.10" cy="152.92" r="3.6"/>
+    <circle cx="147.49" cy="217.60" r="3.6"/>
+    <circle cx="155.73" cy="141.49" r="3.6"/>
+    <circle cx="155.73" cy="180.32" r="3.6"/>
+    <circle cx="158.87" cy="201.09" r="3.6"/>
+    <circle cx="159.66" cy="200.18" r="3.6"/>
+    <circle cx="160.05" cy="184.31" r="3.6"/>
+    <circle cx="162.01" cy="141.49" r="3.6"/>
+    <circle cx="165.15" cy="145.05" r="3.6"/>
+    <circle cx="169.08" cy="211.17" r="3.6"/>
+    <circle cx="173.39" cy="161.47" r="3.6"/>
+    <circle cx="174.18" cy="141.49" r="3.6"/>
+    <circle cx="175.75" cy="134.72" r="3.6"/>
+    <circle cx="185.17" cy="168.36" r="3.6"/>
+    <circle cx="193.02" cy="134.72" r="3.6"/>
+    <circle cx="195.38" cy="161.47" r="3.6"/>
+    <circle cx="199.69" cy="192.62" r="3.6"/>
+    <circle cx="204.80" cy="172.23" r="3.6"/>
+    <circle cx="205.58" cy="179.83" r="3.6"/>
+    <circle cx="214.61" cy="174.67" r="3.6"/>
+    <circle cx="214.61" cy="186.38" r="3.6"/>
+    <circle cx="218.14" cy="186.38" r="3.6"/>
+    <circle cx="222.06" cy="174.67" r="3.6"/>
+    <circle cx="222.85" cy="182.77" r="3.6"/>
+  </g>
+  <g class="fit" fill="none" stroke-linecap="round">
+    <path d="M76.45 144.48 L222.85 182.92" stroke="#111b36" stroke-width="7"/>
+    <path d="M76.45 144.48 L222.85 182.92" stroke="#baffef" stroke-width="3.5"/>
+  </g>
+</svg>

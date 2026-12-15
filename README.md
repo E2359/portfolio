@@ -10,11 +10,31 @@ The [sunset](coast/sunset.svg) and [night](coast/night.svg) scenes show an imagi
 
 The [animation](coast/answer.svg) moves those same lights into a grid of predictions. The [controls](coast/scene.js) follow the selected theme and let you replay the transition. All three illustrations have a static view for people who prefer reduced motion. Run `python coast/test_scene.py` to check the point positions and outcome counts.
 
+## [Follow the 130 lights](https://e2359.github.io/portfolio/lights/)
+
+Try to catch nine of the 15 failures with at most 25 false alarms. Drag the cutoff and select a count to trace a group through the chart. Share the current cutoff by copying the address.
+
+[![With a cutoff of 10, the model flags 12 students, six who failed and six who passed.](lights/below-10.svg)](https://e2359.github.io/portfolio/lights/?cutoff=10)
+
+<details>
+<summary><strong>What changes if you raise the cutoff to 12?</strong></summary>
+
+[![With a cutoff of 12, the model catches 11 failures and raises 41 false alarms.](lights/below-12.svg)](https://e2359.github.io/portfolio/lights/?cutoff=12)
+
+The higher cutoff catches five more failures and raises 35 more false alarms. These results describe the original 130 test cases. Choosing a cutoff after inspecting this split would require a fresh sample to estimate future performance.
+
+</details>
+
+The [export script](lights/build.py) uses the student project's original split and fits a separate ridge model on the 519 training rows. It uses only study time, travel time and prior failures. Four-fold cross-validation on those rows selects the penalty. For this chart I rounded test predictions to tenths, then counted passes and failures at each rounded grade. A flag means the prediction is strictly below your cutoff. The [browser data](lights/bins.json) contains only those counts and scores in tenths.
+
 ## [Do cheaper supplements get more reviews?](https://e2359.github.io/portfolio/reviews/)
 
 Compare ten categories, switch between raw and log counts, and group repeated product names. Each change recalculates the scatterplot, fitted line and correlations in your browser. The [Python and SQLite analysis](https://github.com/E2359/Sports-Supplement-Popularity-Analysis) reproduces the main results.
 
-[![Review counts on a log scale against price per serving. The fitted line is almost flat for the catalog and slopes down for whey protein.](reviews/preview.svg)](https://e2359.github.io/portfolio/reviews/)
+<a href="https://e2359.github.io/portfolio/reviews/?category=all"><img src="reviews/all.svg" width="49%" alt="All 821 listings. Price and log review count are almost uncorrelated."></a>
+<a href="https://e2359.github.io/portfolio/reviews/?category=whey"><img src="reviews/whey.svg" width="49%" alt="Whey protein. The fitted trend slopes down across 92 listings."></a>
+
+[Group repeated whey protein names](https://e2359.github.io/portfolio/reviews/?category=whey&group=1) · [Try a category with a positive slope](https://e2359.github.io/portfolio/reviews/?category=glutamine)
 
 ## Selected projects
 
@@ -46,9 +66,19 @@ To regenerate the data and preview, save the [original CSV](https://github.com/E
 
 ```sh
 python reviews/build.py bodybuilding_nutrition_products.csv
-node --test reviews/model.test.mjs
+node reviews/cards.mjs
+node --test reviews/model.test.mjs reviews/links.test.mjs
 ```
 
 The [tests](reviews/model.test.mjs) compare every category, grouping option and scale with reference values calculated separately in Python.
+
+To reproduce the flow chart, clone the [student project](https://github.com/E2359/Student-Performance-Analysis/tree/778ed11dcdcc4c0039571a4fa8ee6871305ed71e) next to this repository. The export uses NumPy and imports that checkout's `evaluate.py`. From the portfolio root run
+
+```sh
+python lights/build.py ../Student-Performance-Analysis
+python lights/test_build.py ../Student-Performance-Analysis
+node lights/preview.mjs
+node --test lights/flow.test.mjs
+```
 
 To refresh the code history after committing changes, run `npx elocuent -d . -o meta/loc.csv --spaces 2`.

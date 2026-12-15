@@ -17,14 +17,14 @@
     "title": "When accuracy misleads",
     "featured": true,
     "year": 2026,
-    "tools": "Python · NumPy",
+    "tools": "Python · NumPy · JavaScript",
     "image": "images/students.svg",
     "alt": "Of 130 students in the test set, 115 passed and 15 failed.",
-    "description": "A rule with 88.5% accuracy missed every student who failed. A separate experiment uses nested cross-validation to predict grades from three features.",
-    "url": "https://github.com/E2359/Student-Performance-Analysis",
+    "description": "A rule with 88.5% accuracy missed every failure. Move the cutoff on a ridge model to see how many it catches and how many false alarms it raises.",
+    "url": "https://e2359.github.io/portfolio/lights/",
     "links": {
-      "See findings": "https://github.com/E2359/Student-Performance-Analysis",
-      "Evaluation code": "https://github.com/E2359/Student-Performance-Analysis/blob/main/evaluate.py"
+      "Explore the flow": "https://e2359.github.io/portfolio/lights/",
+      "Evaluation code": "https://github.com/E2359/Student-Performance-Analysis"
     }
   },
   {

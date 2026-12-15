@@ -1,0 +1,131 @@
+main { max-width: 64rem; margin-inline: auto; font-variant-numeric: tabular-nums; }
+header { margin: 0 0 1.45rem; }
+.eyebrow a { color: inherit; text-decoration: none; }
+h1, h2 { font: 500 clamp(2.6rem, 5vw, 3.9rem)/1.08 Georgia, serif; max-width: none; letter-spacing: -.04em; margin: 0; }
+h2 { font-size: 1.62rem; letter-spacing: -.025em; }
+header p:last-child { max-width: 84ch; margin: .8rem 0; font-size: clamp(1rem, 1.5vw, 1.12rem); }
+#fallback img { width: 100%; height: auto; }
+#experiment {
+  --coral: #ff997e;
+  --mint: #76eddb;
+  --cream: #fff1cd;
+  --ice: #c9d7ef;
+  --line: #415476;
+  background: linear-gradient(140deg, #0c1631, #192a50 64%, #283459);
+  color: var(--cream);
+  padding: 1.25rem clamp(1rem, 3.5vw, 2.2rem) 1rem;
+  border-radius: 1.25rem;
+  color-scheme: dark;
+}
+.controls, .presets, .captions, .totals button { display: flex; align-items: center; }
+.controls {
+  gap: 1.5rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.controls label { font-weight: 650; white-space: nowrap; }
+#grade { display: inline-block; min-width: 3.1ch; margin-left: .3rem; font-size: 1.55rem; color: var(--mint); vertical-align: -.07em; }
+#cutoff {
+  min-width: 0;
+  flex: 1;
+  height: 2.5rem;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--mint);
+  border: none;
+  cursor: ew-resize;
+}
+#cutoff::-webkit-slider-thumb { transform: scale(1.28); }
+#cutoff:focus { outline: none; }
+#experiment :is(button, input):focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.presets { gap: .32rem; }
+#experiment button {
+  border: 1px solid transparent;
+  min-width: 2.65rem;
+  padding: .55rem .8rem;
+  color: var(--ice);
+  background: transparent;
+  font-size: .91rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+#experiment .presets button { border-color: var(--line); border-radius: 2rem; white-space: nowrap; }
+#experiment button:hover, #experiment button:focus-visible { background: #ffffff12; color: white; }
+#experiment .presets button[aria-pressed="true"] { color: #0c1631; background: var(--mint); }
+.captions { justify-content: space-between; color: var(--ice); text-transform: uppercase; font: 600 .81rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .09em; margin: .38rem 0; min-height: 2.35rem; }
+#experiment #motion { font: 500 .84rem/1.25 system-ui; padding: .45rem .65rem; }
+#motion::before { content: "Ⅱ"; font-weight: bold; margin-right: .5em; }
+#motion.still::before { content: "▶"; font-size: .8em; }
+.channels {
+  display: grid;
+  grid-template-columns: 15% 1fr 15%;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+#chart { display: block; width: 100%; min-width: 0; height: clamp(13rem, 24vw, 16rem); overflow: visible; }
+[data-flow] { opacity: 1; transition: opacity .17s; cursor: pointer; }
+[data-flow].muted { opacity: .16; }
+.side { position: relative; color: var(--ice); line-height: 1.21; }
+.side div { position: absolute; transform: translateY(-50%); width: 100%; font-size: 1rem; font-weight: 600; }
+.left { text-align: right; }
+.side strong { display: block; font: 500 clamp(2rem, 4.6vw, 3rem)/1 Georgia, serif; color: var(--cream); margin-bottom: .19rem; }
+#failed strong, .totals button:nth-child(-n+2) strong { color: var(--coral); }
+#passed strong, .totals button:nth-child(n+3) strong { color: var(--mint); }
+.totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 1.2rem 0 .9rem; }
+#experiment .totals button { width: 100%; grid-column: auto; justify-content: center; gap: .55rem; border-color: var(--line); border-radius: .65rem; }
+#experiment .totals button[aria-pressed="true"] { background: #ffffff12; border-color: var(--cream); color: white; }
+.totals strong { font-size: 1.45rem; }
+#focus-note { text-align: center; margin: 0; font-size: .96rem; }
+#guide { text-align: center; color: var(--muted); font-size: .86rem; margin: .7rem 0; }
+#challenge {
+  margin: 2.3rem 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: .65rem 1.8rem;
+  align-items: center;
+  background: light-dark(#e4f3ef, #17332f);
+  border-radius: .85rem;
+  padding: 1.4rem 1.8rem;
+}
+#challenge p { margin-bottom: 0; }
+#progress { color: light-dark(#145c57, #8df2d7); font-weight: 650; margin: 0; }
+#challenge details { grid-column: 1 / -1; }
+#challenge summary { cursor: pointer; width: fit-content; color: var(--accent); font-weight: 600; }
+#solve { padding: .2rem .55rem; font-weight: 650; }
+.notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+.notes h2 { margin-bottom: 1rem; }
+footer { border-top: 1px solid var(--border); margin-top: 1rem; padding: 1rem 0; }
+footer > a { font-weight: 650; }
+@media (max-width: 56rem) {
+  .controls { flex-wrap: wrap; gap: .35rem 1rem; }
+  #cutoff { order: 1; flex-basis: 100%; }
+  .presets { margin-left: auto; }
+  .side div { font-size: .85rem; }
+  #experiment .totals button { flex-direction: column; gap: .06rem; font-size: .82rem; padding-inline: .35rem; }
+}
+@media (max-width: 43rem) {
+  main { padding: 1.2rem 0; }
+  header { margin-bottom: 1rem; }
+  #experiment { padding: .85rem .9rem; margin-inline: -.35rem; border-radius: .9rem; }
+  .controls { gap: 0; padding-bottom: .8rem; }
+  .controls label { width: 100%; }
+  .presets { order: 2; width: 100%; justify-content: space-between; }
+  #experiment .presets button { flex: 1; padding: .6rem .4rem; font-size: .85rem; }
+  .captions { font-size: .68rem; margin-bottom: 0; }
+  #experiment #motion { font-size: .77rem; }
+  .channels { gap: .8rem; grid-template-columns: 16% 1fr 16%; }
+  .side div { font-size: .74rem; }
+  .side strong { font-size: 1.75rem; }
+  #chart { height: 11.25rem; }
+  .totals { grid-template-columns: repeat(2, 1fr); gap: .4rem; margin: .85rem 0; }
+  #experiment .totals button { flex-direction: row; gap: .45rem; padding-block: .55rem; }
+  .totals strong { font-size: 1.16rem; }
+  #focus-note { font-size: .87rem; min-height: 2.7rem; }
+  #guide { font-size: .8rem; margin-top: .65rem; }
+  #challenge, .notes { grid-template-columns: 1fr; gap: 1rem; }
+  #challenge { padding: 1.2rem; margin: 1.6rem 0; }
+  .notes h2 { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-flow] { transition: none; }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follow the 130 lights · Ye Teng</title>
+  <meta name="description" content="Drag a grade cutoff to see which failures a model catches, what it misses and how many false alarms it raises. A visual experiment by Ye Teng.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="lights.css">
+  <script type="module" src="lights.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="../">Ye Teng</a> &nbsp; / &nbsp; Model evaluation</p>
+      <h1>Follow the 130 lights</h1>
+      <p>Predict a pass for everyone and you’ll get <strong>88.46% right</strong>. You’ll also miss all 15 students who failed. Move the cutoff to see how many a model can catch and how many false alarms it raises.</p>
+    </header>
+
+    <section id="experiment" aria-label="Explore the grade cutoff" hidden>
+      <div class="controls">
+        <label for="cutoff">Flag predictions below <strong id="grade">10.0</strong></label>
+        <input type="range" min="50" max="150" value="100" step="1" id="cutoff" aria-describedby="guide">
+        <div class="presets" role="group" aria-label="Try a cutoff">
+          <button type="button" data-value="50">Flag none</button>
+          <button type="button" data-value="100">10</button>
+          <button type="button" data-value="120">12</button>
+          <button type="button" data-value="150">Flag all</button>
+        </div>
+      </div>
+      <div class="captions">
+        <span>Actual</span>
+        <button type="button" id="motion" hidden>Pause lights</button>
+        <span>Prediction</span>
+      </div>
+      <div class="channels">
+        <div class="side left">
+          <div id="failed"><strong></strong>Failed</div>
+          <div id="passed"><strong></strong>Passed</div>
+        </div>
+        <svg id="chart" role="img" aria-label="Flows from actual outcomes to model flags"></svg>
+        <div class="side right">
+          <div id="flagged"><strong></strong>Flagged</div>
+          <div id="clear"><strong></strong>Not flagged</div>
+        </div>
+      </div>
+      <div class="totals" role="group" aria-label="Select a count to highlight that flow">
+        <button type="button" data-key="caught"><strong></strong>Caught</button>
+        <button type="button" data-key="missed"><strong></strong>Missed</button>
+        <button type="button" data-key="falseAlarm"><strong></strong>False alarms</button>
+        <button type="button" data-key="correctPass"><strong></strong>Correct passes</button>
+      </div>
+      <p id="focus-note" aria-live="polite"></p>
+    </section>
+    <p id="guide" hidden>Drag the slider or use the arrow keys. Select a count to trace its lights. Each light represents one test case.</p>
+
+    <div id="fallback">
+      <img src="below-10.svg" width="960" height="384" alt="With a cutoff of 10 the model catches six failures, misses nine and flags six passes.">
+      <p>At 10, the model catches 6 of the 15 failures and raises 6 false alarms. <a href="below-12.svg">Compare a cutoff of 12 →</a></p>
+    </div>
+    <section id="challenge" hidden aria-labelledby="task">
+      <div>
+        <h2 id="task">Can you catch 9 of the 15?</h2>
+        <p>Find a cutoff that catches at least 9 failures with no more than 25 false alarms.</p>
+      </div>
+      <p id="progress" role="status"></p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>At <button type="button" id="solve">11.5</button> the model flags 30 students. Nine failed and 21 passed. With a cutoff of 12 it catches two more failures, at the cost of 20 more false alarms.</p>
+      </details>
+    </section>
+
+    <div class="notes">
+      <section>
+        <h2>How to read the streams</h2>
+        <p>The left side shows final grades. A score below 10 out of 20 means a student failed. On the right, the model flags a student if their <em>predicted</em> grade falls below your cutoff. Raising it leaves actual grades unchanged.</p>
+        <p>Follow the coral lights to see failures. A coral light that reaches “Not flagged” is a miss. A teal light that reaches “Flagged” is a false alarm. Band width represents the number of cases.</p>
+      </section>
+      <section>
+        <h2>Where the lights come from</h2>
+        <p>I used study time, travel time and past failures to predict grades for the same 130 test cases as the <a href="../#lights">coastline animation</a>. I fit a ridge regression on 519 other records, choosing the penalty with four-fold cross-validation on those records alone.</p>
+        <p>The chart uses predictions rounded to one decimal place. It shows one split from two schools. Exploring the cutoff on these results can’t tell us how it would perform at another school.</p>
+      </section>
+    </div>
+    <footer>
+      <p><a href="https://github.com/E2359/Student-Performance-Analysis">Student project</a> · <a href="https://github.com/E2359/portfolio/tree/main/lights">Chart code and tests</a> · <a href="https://archive.ics.uci.edu/dataset/320/student+performance">UCI Student Performance data</a></p>
+      <a href="../reviews/?category=all">Next experiment &nbsp; · &nbsp; Do cheaper supplements get more reviews? →</a>
+    </footer>
+  </main>
+</body>
+</html>
