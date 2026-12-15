@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do cheaper supplements get more reviews? · Ye Teng</title>
+  <meta name="description" content="Explore 821 supplement listings. Compare prices and reviews across ten categories, then test how repeated product names change the result.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="study.css">
+  <script type="module" src="study.js"></script>
+</head>
+<body>
+  <main class="study">
+    <header>
+      <p class="eyebrow"><a href="../">Ye Teng</a> &nbsp; / &nbsp; Product analysis</p>
+      <h1>Do cheaper supplements get more reviews?</h1>
+      <p class="dek">Across the catalog, there’s almost no relationship. Inside the whey protein category, the cheapest fifth of listings had a median of <strong>1,373 reviews</strong>. The most expensive fifth had <strong>89</strong>.</p>
+    </header>
+
+    <p id="loading" hidden>Loading the chart…</p>
+    <noscript><img src="preview.svg" alt="Price and log review counts show almost no association overall and a negative association for whey protein."></noscript>
+    <section id="explorer" hidden aria-label="Interactive price and review comparison">
+      <div class="filters">
+        <select id="category" aria-label="Product category"></select>
+        <label><input type="checkbox" id="group"> Group repeated names</label>
+        <label><input type="checkbox" id="log" checked> Log scale</label>
+      </div>
+      <div class="panes">
+        <div class="plot-pane">
+          <dl aria-live="polite" aria-atomic="true">
+            <div><dt id="unit">Listings</dt><dd id="size"></dd></div>
+            <div><dt>Median reviews</dt><dd id="median"></dd></div>
+            <div><dt>Pearson r</dt><dd id="correlation"></dd></div>
+          </dl>
+          <div class="plot-head"><span id="axis">Reviews</span><span class="fit-key">Fitted line</span></div>
+          <div id="frame">
+            <svg id="plot" role="slider" aria-label="Inspect prices and reviews" tabindex="0" aria-valuemin="1"></svg>
+            <output id="tip" hidden aria-live="off"></output>
+          </div>
+          <p class="hint">Point to a dot or use the arrow keys on the chart to inspect a value.</p>
+        </div>
+        <aside aria-label="Compare categories">
+          <h2>How does the pattern change?</h2>
+          <p>Choose a row to compare correlations.</p>
+          <div id="comparisons"></div>
+          <p class="key">← Negative &nbsp; · &nbsp; Zero &nbsp; · &nbsp; Positive →</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="reading">
+      <div>
+        <h2>What counts as a product?</h2>
+        <p>Some listings have the same brand, product name and review count at different prices. Counting each listing separately gives those names more weight.</p>
+        <p>Turn on <strong>Group repeated names</strong> to use the median price and review count for each brand and name in the selection. The 92 whey listings become 57 pairs. On the log scale, the correlation weakens from −0.393 to −0.302.</p>
+        <p>Different products can share a name. This check shows how sensitive the result is to counting repeated listings.</p>
+      </div>
+      <div>
+        <h2>How to read the chart</h2>
+        <p>Each dot represents a listing or a grouped pair. The line estimates the average trend over observed prices. The price axis adjusts to the selection. The review axis does too when you turn off the log scale.</p>
+        <p>Pearson’s <em>r</em> measures linear association from −1 to +1. The log setting uses <code>ln(1 + reviews)</code> for the axis, line and correlation so a few very large counts have less influence. Labels and medians always show review counts.</p>
+        <p>Review count is a measure of engagement. Without sales, listing age or an experiment, we can’t tell whether a price cut would drive purchases.</p>
+      </div>
+    </section>
+    <footer>
+      <h2>Data and code</h2>
+      <p>This interactive analysis extends a team project by Scott Huang, Ye Teng, Jingyun Xiong, Fei Liang and Ruiqi Wang. The Bodybuilding.com catalog has 840 listings. I excluded 19 with missing review counts and kept all 155 uncategorized listings in the overall result. The comparison shows every named category with at least 20 complete listings.</p>
+      <p class="actions">
+        <a href="https://github.com/E2359/Sports-Supplement-Popularity-Analysis">Python and SQL analysis ↗</a>
+        <a href="https://github.com/E2359/Sports-Supplement-Popularity-Analysis/blob/d5dcdcfa066a258746d6837f590c512a10dabed8/data/bodybuilding_nutrition_products.csv">Source data ↗</a>
+        <a href="https://github.com/E2359/portfolio/tree/main/reviews">Chart code ↗</a>
+        <a href="../projects/">All projects →</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

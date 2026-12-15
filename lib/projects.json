@@ -1,16 +1,30 @@
 [
   {
-    "title": "Predicting recipe protein",
-    "featured": true,
-    "year": 2025,
-    "tools": "Python · scikit-learn",
-    "image": "images/protein.svg",
-    "alt": "Protein prediction RMSE fell from 31.79 for linear regression to 21.32 for a random forest.",
-    "description": "A tuned random forest with additional features cut RMSE by 33%. Splitting recipes by calories revealed where the model still struggled.",
-    "url": "https://e2359.github.io/Recipe-Health-Analysis/",
+    "title": "Price and review counts",
+    "year": 2026,
+    "tools": "Python · SQL · JavaScript",
+    "image": "images/supplements.svg",
+    "alt": "Median reviews across five whey protein price groups fell from 1,373 to 89.",
+    "description": "Do cheaper supplements get more reviews? Compare ten categories and test how counting repeated listings changes the result.",
+    "url": "https://e2359.github.io/portfolio/reviews/",
     "links": {
-      "Read report": "https://e2359.github.io/Recipe-Health-Analysis/",
-      "Repository": "https://github.com/E2359/Recipe-Health-Analysis"
+      "Explore data": "https://e2359.github.io/portfolio/reviews/",
+      "Python and SQL": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis"
+    },
+    "featured": true
+  },
+  {
+    "title": "When accuracy misleads",
+    "featured": true,
+    "year": 2026,
+    "tools": "Python · NumPy",
+    "image": "images/students.svg",
+    "alt": "Of 130 students in the test set, 115 passed and 15 failed.",
+    "description": "A rule with 88.5% accuracy missed every student who failed. A separate experiment uses nested cross-validation to predict grades from three features.",
+    "url": "https://github.com/E2359/Student-Performance-Analysis",
+    "links": {
+      "See findings": "https://github.com/E2359/Student-Performance-Analysis",
+      "Evaluation code": "https://github.com/E2359/Student-Performance-Analysis/blob/main/evaluate.py"
     }
   },
   {
@@ -28,30 +42,16 @@
     }
   },
   {
-    "title": "When accuracy misleads",
-    "featured": true,
-    "year": 2026,
-    "tools": "Python · pandas",
-    "image": "images/students.svg",
-    "alt": "Of 130 students in the test set, 115 passed and 15 failed.",
-    "description": "Predicting a pass for everyone gave 88.5% accuracy and missed all 15 students who failed. The study also compares five models for final grades.",
-    "url": "https://github.com/E2359/Student-Performance-Analysis",
+    "title": "Predicting recipe protein",
+    "year": 2025,
+    "tools": "Python · scikit-learn",
+    "image": "images/protein.svg",
+    "alt": "Protein prediction RMSE fell from 31.79 for linear regression to 21.32 for a random forest.",
+    "description": "A tuned random forest with additional features cut RMSE by 33%. Splitting recipes by calories revealed where the model still struggled.",
+    "url": "https://e2359.github.io/Recipe-Health-Analysis/",
     "links": {
-      "See findings": "https://github.com/E2359/Student-Performance-Analysis",
-      "Notebook": "https://github.com/E2359/Student-Performance-Analysis/blob/main/student_performance.ipynb"
-    }
-  },
-  {
-    "title": "Price and review counts",
-    "year": 2026,
-    "tools": "pandas · NumPy",
-    "image": "images/supplements.svg",
-    "alt": "Median reviews across five whey protein price groups fell from 1,373 to 89.",
-    "description": "Across 821 products, price per serving barely correlated with log review counts. Our team project looks at how the pattern changes within whey protein.",
-    "url": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis",
-    "links": {
-      "See findings": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis",
-      "Notebook": "https://github.com/E2359/Sports-Supplement-Popularity-Analysis/blob/main/DATA%20ANALYSIS%20PROJECT.ipynb"
+      "Read report": "https://e2359.github.io/Recipe-Health-Analysis/",
+      "Repository": "https://github.com/E2359/Recipe-Health-Analysis"
     }
   },
   {

@@ -2,7 +2,13 @@
 
 [View the portfolio](https://e2359.github.io/portfolio/) · [Projects](https://e2359.github.io/portfolio/projects/) · [Résumé](https://e2359.github.io/portfolio/resume/) · [Contact](https://e2359.github.io/portfolio/contact/)
 
-I study data science and mathematics at UC San Diego. I use Python to evaluate models and JavaScript to build interactive tools.
+I study data science and mathematics at UC San Diego. I use Python and SQL to analyze data and JavaScript to make the results interactive.
+
+## [Do cheaper supplements get more reviews?](https://e2359.github.io/portfolio/reviews/)
+
+Compare ten categories, switch between raw and log counts, and group repeated product names. Each change recalculates the scatterplot, fitted line and correlations in your browser. The [Python and SQLite analysis](https://github.com/E2359/Sports-Supplement-Popularity-Analysis) reproduces the main results.
+
+[![Review counts on a log scale against price per serving. The fitted line is almost flat for the catalog and slopes down for whey protein.](reviews/preview.svg)](https://e2359.github.io/portfolio/reviews/)
 
 ## Selected projects
 
@@ -10,8 +16,7 @@ I study data science and mathematics at UC San Diego. I use Python to evaluate m
 | --- | --- |
 | [Recipe nutrition](https://e2359.github.io/Recipe-Health-Analysis/) | Protein prediction RMSE fell from 31.79 to 21.32. The error analysis shows which recipes remained difficult. |
 | [RoomScout](https://e2359.github.io/roomscout-ucsd/) | Search for DSC 010, choose a lecture, then add it to a schedule you can export. The prototype uses a fall 2026 snapshot. |
-| [Student performance](https://github.com/E2359/Student-Performance-Analysis) | Reproduce the baseline that scores 88.46% accuracy while missing every failing student in the test set. |
-| [Supplement reviews](https://github.com/E2359/Sports-Supplement-Popularity-Analysis) | Compare prices and review counts within one category and across the full catalog. Includes code and data from a team project. |
+| [Student performance](https://github.com/E2359/Student-Performance-Analysis) | Reproduce the baseline that missed all 15 failures, then compare ridge regression with a training mean using nested cross-validation. |
 
 ## How the site works
 
@@ -28,5 +33,16 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [localhost](http://127.0.0.1:8000/). The project cards require no build step. The D3 views and the live GitHub statistics use external services.
+
+The [pricing study](reviews/) ships with a compact, local copy of the data. Each row contains a category, a numeric identifier for a brand and product name, price per serving and review count. The study requires no API key or external chart library.
+
+To regenerate the data and preview, save the [original CSV](https://github.com/E2359/Sports-Supplement-Popularity-Analysis/blob/d5dcdcfa066a258746d6837f590c512a10dabed8/data/bodybuilding_nutrition_products.csv) in the repository root. Use Python 3.10+ and Node.js 24 to rebuild and run the checks.
+
+```sh
+python reviews/build.py bodybuilding_nutrition_products.csv
+node --test reviews/model.test.mjs
+```
+
+The [tests](reviews/model.test.mjs) compare every category, grouping option and scale with reference values calculated separately in Python.
 
 To refresh the code history after committing changes, run `npx elocuent -d . -o meta/loc.csv --spaces 2`.

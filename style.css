@@ -196,7 +196,7 @@ a {
   width: 100%;
   height: auto;
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 50% 72%;
   aspect-ratio: 1.4;
   border-radius: .55rem;
 }
@@ -485,7 +485,7 @@ button:focus-visible {
   }
 
   .intro-grid { padding-block: 0 2rem; }
-  .landscape img { aspect-ratio: 2.2; }
+  .landscape img { aspect-ratio: 2.2; object-position: 50% 78%; }
   nav { font-size: .89rem; gap: .4rem 1rem; }
   .color-scheme { margin: 0; }
   .projects { row-gap: 2rem; }
