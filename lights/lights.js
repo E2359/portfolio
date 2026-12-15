@@ -61,8 +61,8 @@ function start(bins) {
     focus();
   }
   function update(cutoff) {
-    slider.value = cutoff;
     const grade = (cutoff / 10).toFixed(1);
+    slider.value = grade;
     byId('grade').textContent = grade;
     slider.setAttribute('aria-valuetext', grade + ' out of 20');
     result = evaluate(bins, cutoff);
@@ -110,8 +110,8 @@ function start(bins) {
     slider.focus();
     byId('experiment').scrollIntoView({ block: 'center' });
   };
-  slider.oninput = () => update(slider.valueAsNumber);
-  slider.onchange = () => setCutoff(slider.valueAsNumber);
+  slider.oninput = () => update(Math.round(slider.valueAsNumber * 10));
+  slider.onchange = () => setCutoff(Math.round(slider.valueAsNumber * 10));
   for (const button of presets) button.onclick = () => setCutoff(Number(button.dataset.value));
   motion.onclick = toggleMotion;
   reduce.onchange = () => { motion.hidden = reduce.matches; };

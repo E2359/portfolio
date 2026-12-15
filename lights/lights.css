@@ -98,7 +98,7 @@ footer { border-top: 1px solid var(--border); margin-top: 1rem; padding: 1rem 0;
 footer > a { font-weight: 650; }
 @media (max-width: 56rem) {
   .controls { flex-wrap: wrap; gap: .35rem 1rem; }
-  #cutoff { order: 1; flex-basis: 100%; }
+  #cutoff { order: 1; flex-basis: 100%; margin-block: .25rem .45rem; }
   .presets { margin-left: auto; }
   .side div { font-size: .85rem; }
   #experiment .totals button { flex-direction: column; gap: .06rem; font-size: .82rem; padding-inline: .35rem; }
@@ -110,7 +110,7 @@ footer > a { font-weight: 650; }
   .controls { gap: 0; padding-bottom: .8rem; }
   .controls label { width: 100%; }
   .presets { order: 2; width: 100%; justify-content: space-between; }
-  #experiment .presets button { flex: 1; padding: .6rem .4rem; font-size: .85rem; }
+  #experiment .presets button { flex: 1 1 auto; padding: .6rem .4rem; font-size: .85rem; }
   .captions { font-size: .68rem; margin-bottom: 0; }
   #experiment #motion { font-size: .77rem; }
   .channels { gap: .8rem; grid-template-columns: 16% 1fr 16%; }

@@ -6,8 +6,8 @@
   <title>Follow the 130 lights · Ye Teng</title>
   <meta name="description" content="Drag a grade cutoff to see which failures a model catches, what it misses and how many false alarms it raises. A visual experiment by Ye Teng.">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="lights.css">
-  <script type="module" src="lights.js"></script>
+  <link rel="stylesheet" href="lights.css?v=2">
+  <script type="module" src="lights.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -20,7 +20,7 @@
     <section id="experiment" aria-label="Explore the grade cutoff" hidden>
       <div class="controls">
         <label for="cutoff">Flag predictions below <strong id="grade">10.0</strong></label>
-        <input type="range" min="50" max="150" value="100" step="1" id="cutoff" aria-describedby="guide">
+        <input type="range" min="5" max="15" value="10" step="0.1" id="cutoff" aria-describedby="guide">
         <div class="presets" role="group" aria-label="Try a cutoff">
           <button type="button" data-value="50">Flag none</button>
           <button type="button" data-value="100">10</button>
