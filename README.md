@@ -4,6 +4,12 @@
 
 I study data science and mathematics at UC San Diego. I use Python and SQL to analyze data and JavaScript to make the results interactive.
 
+## [The 130 lights on the water](https://e2359.github.io/portfolio/#lights)
+
+The [sunset](coast/sunset.svg) and [night](coast/night.svg) scenes show an imagined view of Geisel Library above the Pacific. Each light represents one test case in the [student performance analysis](https://github.com/E2359/Student-Performance-Analysis). Their positions are decorative. Only the counts of passes and failures come from the data.
+
+The [animation](coast/answer.svg) moves those same lights into a grid of predictions. The [controls](coast/scene.js) follow the selected theme and let you replay the transition. All three illustrations have a static view for people who prefer reduced motion. Run `python coast/test_scene.py` to check the point positions and outcome counts.
+
 ## [Do cheaper supplements get more reviews?](https://e2359.github.io/portfolio/reviews/)
 
 Compare ten categories, switch between raw and log counts, and group repeated product names. Each change recalculates the scatterplot, fitted line and correlations in your browser. The [Python and SQLite analysis](https://github.com/E2359/Sports-Supplement-Popularity-Analysis) reproduces the main results.

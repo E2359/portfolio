@@ -6,25 +6,45 @@
   <meta name="description" content="Ye Teng studies data science and mathematics at UC San Diego. Explore model evaluation, product analytics and interactive maps.">
   <title>Ye Teng · Data science</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="coast/home.css">
   <script type="module" src="index.js"></script>
+  <script type="module" src="coast/scene.js"></script>
 </head>
 <body>
   <main class="landing">
-    <header class="intro-grid">
-      <div>
-        <p class="eyebrow">Data science &nbsp; / &nbsp; UC San Diego</p>
-        <h1>Ye Teng<span>.</span></h1>
-        <p class="intro">I study data science with a minor in mathematics. I use Python and SQL to check what a single number can hide, from a model that misses every failing student to a pricing trend that only appears within a category.</p>
+    <header class="welcome">
+      <h1 class="nonvisual">Ye Teng · Data Science at UC San Diego</h1>
+      <figure class="coast" id="lights">
+        <div class="horizon">
+          <picture id="landscape">
+            <source media="(prefers-color-scheme: dark)" srcset="coast/night.svg">
+            <img width="1200" height="400" src="coast/sunset.svg"
+                 alt="Ye Teng · Data Science at UC San Diego. Geisel Library above an imagined Pacific coastline with 130 lights in the water.">
+          </picture>
+          <div id="result" hidden></div>
+        </div>
+        <figcaption>
+          <button id="decode" type="button" aria-controls="result story" aria-expanded="false" hidden>
+            <span aria-hidden="true">✦</span> <span id="decode-label">Reveal the 130 lights</span>
+          </button>
+          <div class="scenes" role="group" aria-label="Coastal scene" hidden>
+            <button type="button" data-sky="sunset">Sunset</button>
+            <button type="button" data-sky="night">Night</button>
+          </div>
+          <noscript><a href="coast/answer.svg">What do the 130 lights represent?</a></noscript>
+        </figcaption>
+      </figure>
+      <div id="story" hidden>
+        <p>Each light represents a student in the test set. Predicting a pass for everyone got 115 of 130 cases right. It missed all 15 students who failed.</p>
+        <a href="https://github.com/E2359/Student-Performance-Analysis">Run the analysis →</a>
+      </div>
+      <div class="welcome-copy">
+        <p>I study data science and mathematics at UC San Diego. I use Python and SQL to investigate patterns in data, then build interactive charts so you can check the results yourself.</p>
         <p class="actions">
           <a class="primary" href="resume/">View résumé <span aria-hidden="true">↗</span></a>
           <a href="reviews/">Explore the pricing study →</a>
         </p>
       </div>
-      <figure class="landscape">
-        <img src="images/lake-tahoe.jpg" width="640" height="430"
-             alt="Sunlight on the clear water and granite shoreline of Lake Tahoe">
-        <figcaption>Lake Tahoe, CA &nbsp; / &nbsp; Photo by Ye Teng</figcaption>
-      </figure>
     </header>
 
     <section aria-labelledby="featured">
@@ -46,7 +66,7 @@
       <h2 id="about-me">Beyond the projects</h2>
       <div>
         <p>During two data analyst internships, I used Python and Excel to analyze sales and inventory. I also compared shift schedules with employee availability to find gaps in coverage.</p>
-        <p>Outside of class, I play tennis and photograph places I visit.</p>
+        <p>Outside of class, I play tennis and photograph places I visit. <a href="images/lake-tahoe.jpg">A photo from Lake Tahoe ↗</a></p>
         <p class="actions"><a href="https://www.linkedin.com/in/ye-teng-02b122378">LinkedIn ↗</a> <a href="https://github.com/E2359">GitHub ↗</a></p>
       </div>
     </section>
